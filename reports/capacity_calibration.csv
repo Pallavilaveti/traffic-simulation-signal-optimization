@@ -1,0 +1,5 @@
+direction,short_gap_count,headway_s,source,capacity_veh_per_h_green
+Eastbound,18,2.0999999999999943,calibration median,1714.285714285719
+Northbound,203,1.0,calibration median,3600.0
+Westbound,1,2.0,assumed fallback,1800.0
+Southbound,267,1.0,calibration median,3600.0

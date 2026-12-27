@@ -1,0 +1,13 @@
+# Verification record — 27 December 2026
+
+- Original public FHWA archive downloaded directly from DOT; source SHA-256 in data/raw/source_manifest.json. Source row count 1,607,319, validated against the DOT API count. No generated dataset.
+- Parsed original CSV, original signal split report and phase sheet; built compact 796,692-row extract.
+- Tested first-cell reconstruction separately using downloaded local original archive, without the cache: exact equality of the resulting dataframe and signal source bytes against bundled cache.
+- The environment prohibits both TCP and IPC Jupyter kernel sockets. Standard nbclient kernel launch was attempted with both transports and failed before execution. Instead ran all 14 notebook code cells sequentially in a single in-process IPython interpreter (actual source code, not placeholder outputs), captured stdout and rendered inline Matplotlib figures, and saved the resulting notebook. Thus code-cell execution and actual outputs are verified; full VS Code/Jupyter kernel GUI execution in this environment was not possible.
+- Notebook document schema validated using nbformat; 14/14 code cells recorded execution counts, 12 embedded chart outputs, zero error outputs. Reports were written by the executing notebook. Inspection of all 12 plots showed readable titles, axes and legends.
+- Hand-calculated unit cases validated FIFO, conservation, no release during red and treatment of vehicles still in free-flow transit. Runtime assertions checked vehicle conservation, no simultaneous conflicting phase groups, and minimum gap between groups.
+- Verified CSVs: chronological splits 588/348/350; 36 fixed candidates and 27 adaptive candidates; all 4 test controllers release 347/350, 3 in transit; baseline predicted 347 vs 345 observed crossings; baseline WAPE 24.93%, approach-time MAE 8.44s and inferred queue proxy MAE 5.68 vehicles.
+- Actual computation: Python 3.12, Pandas 2.2.3, NumPy 2.3.5, Matplotlib 3.10.8, SimPy 4.1.2. IPython/nbformat used solely for notebook execution and packaging, not as modelling techniques.
+- The automatic download URL was independently exercised via HTTP GET; the notebook extraction path was tested using the downloaded original archive. The notebook's urlretrieve call was not needed in the bundled-cache execution.
+- Deterministic replay results require no random seeds; library versions are pinned. The 0.5s service clock rounds headways, so the 0.8x sensitivity case can match the nominal case. That is a model-resolution limitation, not a hidden second experiment.
+- Seven reference repositories' actual targeted source, data where available, README and licence metadata/files were examined at pinned revisions. Reference projects were not executed or copied.
